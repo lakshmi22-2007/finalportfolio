@@ -27,6 +27,13 @@ app.use((req, res, next) => {
 app.use(express.static(__dirname, {
   dotfiles: 'ignore',
   index: 'index.html',
+  setHeaders(res, filePath) {
+    if (/\.(webp|jpe?g|png|gif|svg|ico)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    } else if (/\.html$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  },
 }));
 
 app.use((req, res) => {
