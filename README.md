@@ -25,7 +25,6 @@ This is a personal portfolio website built to showcase professional work, skills
 ## 📱 Contact Information
 
 - **Email**: [b.lakshminarayanan2007@gmail.com](mailto:b.lakshminarayanan2007@gmail.com)
-- **Phone**: +91 63799 21965
 - **Location**: Chennai, Tamil Nadu
 
 ## 🚀 Getting Started

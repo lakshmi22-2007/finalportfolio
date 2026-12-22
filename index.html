@@ -370,6 +370,68 @@
       color: var(--white);
     }
 
+    /* Top-Left Corner Hover Menu */
+    .corner-menu-wrap {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 1100;
+    }
+
+    .corner-menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 2.5px solid var(--black);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--black);
+      box-shadow: 3px 3px 0px 0px var(--black);
+      cursor: pointer;
+    }
+
+    .corner-menu-wrap:hover .corner-menu-btn,
+    .corner-menu-wrap:focus-within .corner-menu-btn,
+    .corner-menu-wrap.open .corner-menu-btn {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .corner-menu-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      padding-top: 0.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+
+    .corner-menu-wrap:hover .corner-menu-panel,
+    .corner-menu-wrap:focus-within .corner-menu-panel,
+    .corner-menu-wrap.open .corner-menu-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .corner-menu-card {
+      width: min(18rem, calc(100vw - 2rem));
+      background: var(--white);
+      border: 3px solid var(--black);
+      box-shadow: 6px 6px 0px 0px var(--black);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
     /* Main Container */
     .dossier-wrap {
       width: calc(100% - 2rem);
@@ -1651,67 +1713,31 @@
   <!-- Fixed Scroll Progress Rail -->
   <div id="scroll-rail"></div>
 
-  <!-- Floating Command Header -->
-  <header class="command-header">
-    <a href="#about" class="brand-stamp" title="Back to Dossier Top">
-      <div class="brand-avatar">
-        <img src="profile.jpg" alt="B Lakshmi Narayanan" />
+  <!-- Top-Left Hover Menu -->
+  <nav id="corner-menu" class="corner-menu-wrap" aria-label="Section Navigation">
+    <button type="button" id="corner-menu-btn" class="corner-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="corner-menu-panel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div id="corner-menu-panel" class="corner-menu-panel">
+      <div class="corner-menu-card">
+        <a href="#about" class="mobile-nav-link"><span>[01] Candidate Dossier</span><span>→</span></a>
+        <a href="#specs" class="mobile-nav-link"><span>[02] Technical Specs</span><span>→</span></a>
+        <a href="#experience" class="mobile-nav-link"><span>[03] Chronology</span><span>→</span></a>
+        <a href="#projects" class="mobile-nav-link"><span>[04] Projects</span><span>→</span></a>
+        <a href="#credentials" class="mobile-nav-link"><span>[05] Certifications</span><span>→</span></a>
+        <a href="#gallery" class="mobile-nav-link"><span>[06] Moments</span><span>→</span></a>
+        <a href="#distinctions" class="mobile-nav-link"><span>[07] Distinctions</span><span>→</span></a>
+        <a href="#terminal" class="mobile-nav-link"><span>[08] Direct Terminal</span><span>→</span></a>
+        <a href="resume.pdf" download="B_Lakshmi_Narayanan_Resume.pdf" target="_blank" class="nav-btn-resume" style="justify-content: center; margin-top: 0.35rem;">
+          <span>Download Resume (PDF)</span>
+        </a>
       </div>
-      <div class="brand-text-block">
-        <span class="brand-name">B Lakshmi Narayanan</span>
-        <span class="brand-meta">Architect // Full-Stack & Cloud</span>
-      </div>
-    </a>
-
-    <!-- Desktop Navigation Pill Links -->
-    <nav>
-      <ul class="nav-desktop-links">
-        <li><a href="#about" class="nav-link-btn active" data-sec="about"><span class="nav-idx">01</span><span>Dossier</span></a></li>
-        <li><a href="#specs" class="nav-link-btn" data-sec="specs"><span class="nav-idx">02</span><span>Specs</span></a></li>
-        <li><a href="#experience" class="nav-link-btn" data-sec="experience"><span class="nav-idx">03</span><span>Chronology</span></a></li>
-        <li><a href="#projects" class="nav-link-btn" data-sec="projects"><span class="nav-idx">04</span><span>Projects</span></a></li>
-        <li><a href="#credentials" class="nav-link-btn" data-sec="credentials"><span class="nav-idx">05</span><span>Certs</span></a></li>
-        <li><a href="#gallery" class="nav-link-btn" data-sec="gallery"><span class="nav-idx">06</span><span>Moments</span></a></li>
-        <li><a href="#terminal" class="nav-link-btn" data-sec="terminal"><span class="nav-idx">07</span><span>Terminal</span></a></li>
-      </ul>
-    </nav>
-
-    <div class="nav-actions-group">
-      <div class="status-beacon">
-        <span class="pulse-dot"></span>
-        <span>Online</span>
-      </div>
-      <a href="resume.pdf" download="B_Lakshmi_Narayanan_Resume.pdf" target="_blank" class="nav-btn-resume" title="Download Verified Resume PDF">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-        <span>Resume</span>
-      </a>
-      <button type="button" id="mobile-toggle" class="mobile-menu-trigger" aria-label="Toggle Navigation">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
     </div>
-  </header>
-
-  <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="mobile-drawer">
-    <a href="#about" class="mobile-nav-link"><span>[01] Candidate Dossier</span><span>→</span></a>
-    <a href="#specs" class="mobile-nav-link"><span>[02] Technical Specs</span><span>→</span></a>
-    <a href="#experience" class="mobile-nav-link"><span>[03] Professional Chronology</span><span>→</span></a>
-    <a href="#projects" class="mobile-nav-link"><span>[04] Production Artifacts</span><span>→</span></a>
-    <a href="#credentials" class="mobile-nav-link"><span>[05] Professional Certifications</span><span>→</span></a>
-    <a href="#gallery" class="mobile-nav-link"><span>[06] Gallery & Moments</span><span>→</span></a>
-    <a href="#terminal" class="mobile-nav-link"><span>[07] Direct Terminal</span><span>→</span></a>
-    <a href="resume.pdf" download="B_Lakshmi_Narayanan_Resume.pdf" target="_blank" class="nav-btn-resume" style="justify-content: center; margin-top: 0.5rem;">
-      <span>Download Resume (PDF)</span>
-    </a>
-  </div>
+  </nav>
 
   <!-- Master Dossier Wrap -->
   <main class="dossier-wrap">
@@ -1779,12 +1805,6 @@
             </svg>
             <span>b.lakshminarayanan2007@gmail.com</span>
           </a>
-          <a href="tel:6379921965" class="dir-chip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
-            </svg>
-            <span>+91 63799 21965</span>
-          </a>
         </div>
       </div>
 
@@ -1850,12 +1870,11 @@
       <div class="arch-card metric-card">
         <div class="metric-header">
           <span>STAT // 03</span>
-          <span>BUILDFEST '26</span>
+          <span>HACKATHONS</span>
         </div>
-        <div class="metric-stat-num">1/30</div>
+        <div class="metric-stat-num">3X</div>
         <div>
-          <h4 class="metric-desc-title">Hackathon Winner</h4>
-          <p class="metric-sub-note">Outperformed 30 competing engineering teams on customer cases.</p>
+          <h4 class="metric-desc-title">Global Hackathon Winner</h4>
         </div>
       </div>
 
@@ -2371,7 +2390,7 @@
           <h2 class="section-heading-h2">Professional Chronology</h2>
         </div>
         <p class="section-meta-caption">
-          Proven professional experience in enterprise software engineering, CRM/ERP architecture, and leadership as Microsoft Student Ambassador.
+          Proven professional experience in enterprise software engineering, CRM/ERP architecture, and leadership as a Microsoft & Google Gemini Student Ambassador.
         </p>
       </div>
 
@@ -2458,6 +2477,32 @@
             <li class="chrono-bullet-item">
               <span class="chrono-bullet-arrow">▸</span>
               <span>Organized hands-on technical workshops and mentored students on cloud computing, Azure platforms, and modern AI tools.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Leadership Experience: Google Gemini Student Ambassador -->
+        <div class="arch-card chrono-row-card">
+          <div class="corner-cross corner-tl"></div>
+          <div class="corner-cross corner-tr"></div>
+          <div class="corner-cross corner-bl"></div>
+          <div class="corner-cross corner-br"></div>
+
+          <div class="chrono-meta-top">
+            <div>
+              <h3 class="chrono-org-title">Google Gemini Student Ambassador</h3>
+              <p class="chrono-position-info">Leadership Experience • AI & Student Programs</p>
+            </div>
+            <span class="chrono-period-badge">Active Ambassador</span>
+          </div>
+          <ul class="chrono-bullet-list">
+            <li class="chrono-bullet-item">
+              <span class="chrono-bullet-arrow">▸</span>
+              <span>Promoted Google Gemini and AI tools among students.</span>
+            </li>
+            <li class="chrono-bullet-item">
+              <span class="chrono-bullet-arrow">▸</span>
+              <span>Conducted hands-on sessions on using Gemini for learning, productivity, and projects.</span>
             </li>
           </ul>
         </div>
@@ -2697,7 +2742,7 @@
       </div>
 
       <div class="certs-academic-grid">
-        <!-- Certifications 6-Card Grid -->
+        <!-- Certifications 7-Card Grid -->
         <div class="certs-cards-wrap">
           <!-- Cert 1: AZ-204 -->
           <div class="arch-card cert-badge-box">
@@ -2771,6 +2816,19 @@
               <span class="cert-issuer-label">Anthropic</span>
             </div>
             <h4 class="cert-title-h4">Claude Certified Architect (CCA)</h4>
+            <div class="cert-status-row">
+              <span>SECURITY ID: VERIFIED</span>
+              <span class="status-verified">ACTIVE</span>
+            </div>
+          </div>
+
+          <!-- Cert 7: AWS Educate ETC Digital Badge -->
+          <div class="arch-card cert-badge-box">
+            <div class="cert-top-id">
+              <span class="bento-num-pill">[07]</span>
+              <span class="cert-issuer-label">AWS</span>
+            </div>
+            <h4 class="cert-title-h4">AWS Educate Emerging Talent Community, ETC Digital Badge</h4>
             <div class="cert-status-row">
               <span>SECURITY ID: VERIFIED</span>
               <span class="status-verified">ACTIVE</span>
@@ -2881,7 +2939,7 @@
               </svg>
               <span class="bento-num-pill">2025</span>
             </div>
-            <h4 class="award-card-title" style="margin: 0.75rem 0 0.5rem 0;">Google Maps Platform Awards 2025 (1st, Sustainability)</h4>
+            <h4 class="award-card-title" style="margin: 0.75rem 0 0.5rem 0;">Google Maps Platform Awards 2025 (Winner)</h4>
             <p class="award-card-body">Led the team that built GEOSTORM, a calamity alert system using Google Maps Platform APIs.</p>
           </div>
           <div style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; opacity: 0.4;">HONOR_ID // 01</div>
@@ -2901,7 +2959,7 @@
               </svg>
               <span class="bento-num-pill">1ST / 30</span>
             </div>
-            <h4 class="award-card-title" style="margin: 0.75rem 0 0.5rem 0;">BuildFest ’26 (1st out of 30)</h4>
+            <h4 class="award-card-title" style="margin: 0.75rem 0 0.5rem 0;">BuildFest ʼ26 (Winner)</h4>
             <p class="award-card-body">Built a real-time product tackling live customer use cases, outperforming 30 competing teams.</p>
           </div>
           <div style="font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; opacity: 0.4;">HONOR_ID // 02</div>
@@ -2980,9 +3038,6 @@
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </a>
-            <a href="tel:6379921965" class="btn-outline-dossier" style="justify-content: center;">
-              <span>Call +91 63799 21965</span>
-            </a>
           </div>
         </div>
 
@@ -3019,10 +3074,6 @@
           <div>
             <span class="term-key">EMAIL:</span>
             <span class="term-val"><a href="mailto:b.lakshminarayanan2007@gmail.com">b.lakshminarayanan2007@gmail.com</a></span>
-          </div>
-          <div>
-            <span class="term-key">PHONE:</span>
-            <span class="term-val"><a href="tel:6379921965">+91 63799 21965</a></span>
           </div>
           <div>
             <span class="term-key">EDUCATION:</span>
@@ -3107,52 +3158,36 @@
         scrollRail.style.width = progress + '%';
       }, { passive: true });
 
-      // 2. Mobile Drawer Toggle
-      const mobileToggle = document.getElementById('mobile-toggle');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-      const mobileLinks = mobileDrawer.querySelectorAll('a');
-
-      mobileToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mobileDrawer.classList.toggle('open');
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!mobileDrawer.contains(e.target) && !mobileToggle.contains(e.target)) {
-          mobileDrawer.classList.remove('open');
-        }
-      });
-
-      mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          mobileDrawer.classList.remove('open');
+      // 2. Top-Left Hover Menu (touch/keyboard toggle & auto-close)
+      const cornerMenu = document.getElementById('corner-menu');
+      const cornerMenuBtn = document.getElementById('corner-menu-btn');
+      if (cornerMenu && cornerMenuBtn) {
+        const closeCornerMenu = () => {
+          cornerMenu.classList.remove('open');
+          cornerMenuBtn.setAttribute('aria-expanded', 'false');
+        };
+        cornerMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = cornerMenu.classList.toggle('open');
+          cornerMenuBtn.setAttribute('aria-expanded', String(isOpen));
         });
-      });
-
-      // 3. Scroll Spy for Navigation Links
-      const secIds = ['about', 'specs', 'experience', 'projects', 'credentials', 'gallery', 'distinctions', 'terminal'];
-      const navButtons = document.querySelectorAll('.nav-link-btn');
-
-      window.addEventListener('scroll', () => {
-        const scrollPos = window.scrollY + 280;
-        for (const id of secIds) {
-          const el = document.getElementById(id);
-          if (el) {
-            const top = el.offsetTop;
-            const height = el.offsetHeight;
-            if (scrollPos >= top && scrollPos < top + height) {
-              navButtons.forEach(btn => {
-                if (btn.getAttribute('data-sec') === id) {
-                  btn.classList.add('active');
-                } else {
-                  btn.classList.remove('active');
-                }
-              });
-              break;
+        cornerMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            closeCornerMenu();
+            if (document.activeElement instanceof HTMLElement) {
+              document.activeElement.blur();
             }
+          });
+        });
+        document.addEventListener('click', (e) => {
+          if (!cornerMenu.contains(e.target)) {
+            closeCornerMenu();
           }
-        }
-      }, { passive: true });
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeCornerMenu();
+        });
+      }
 
       // 4. Gallery & Moments Engine
       const galleryData = [
@@ -3299,7 +3334,6 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeLightbox();
-          mobileDrawer.classList.remove('open');
         }
         if (lbModal.classList.contains('active')) {
           if (e.key === 'ArrowLeft') openLightbox((currentIndex - 1 + galleryData.length) % galleryData.length);
